@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NANDHAKUMAR N – Resume</title>
+    <meta name="description" content="Resume of Nandhakumar N – B.Tech AI & Data Science undergraduate">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ── Reset & Base ── */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --accent: #1a56db;
+            --accent-light: #e8eefb;
+            --text-primary: #111827;
+            --text-secondary: #374151;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --bg: #ffffff;
+        }
+
+        html { font-size: 10px; }
+
+        body {
+            font-family: 'Inter', 'Calibri', 'Arial', sans-serif;
+            color: var(--text-primary);
+            background: #f3f4f6;
+            line-height: 1.45;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Page Container (A4) ── */
+        .resume {
+            width: 210mm;
+            min-height: 297mm;
+            max-height: 297mm;
+            margin: 0 auto;
+            background: var(--bg);
+            padding: 14mm 16mm 10mm 16mm;
+            overflow: hidden;
+            box-shadow: 0 4px 24px rgba(0,0,0,.08);
+        }
+
+        /* ── Header ── */
+        .header { text-align: center; margin-bottom: 6px; }
+
+        .header h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .header .subtitle {
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: var(--accent);
+            letter-spacing: .4px;
+            margin-bottom: 6px;
+        }
+
+        .contact-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px 14px;
+            font-size: 1.0rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-row a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .contact-row a:hover { text-decoration: underline; }
+
+        .contact-row .sep { color: var(--border); }
+
+        /* ── Divider ── */
+        .divider {
+            border: none;
+            border-top: 2px solid var(--accent);
+            margin: 5px 0 7px 0;
+        }
+
+        /* ── Section ── */
+        .section { margin-bottom: 7px; }
+
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            border-bottom: 1.5px solid var(--accent-light);
+            padding-bottom: 3px;
+            margin-bottom: 5px;
+        }
+
+        /* ── Summary ── */
+        .summary-text {
+            font-size: 1.02rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* ── Education ── */
+        .edu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 2px;
+        }
+
+        .edu-item .school {
+            font-size: 1.04rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .edu-item .year {
+            font-size: 0.98rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .edu-item .degree {
+            font-size: 0.98rem;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        /* ── Skills ── */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 130px 1fr;
+            row-gap: 3px;
+            font-size: 1.0rem;
+        }
+
+        .skill-cat {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .skill-val {
+            color: var(--text-secondary);
+        }
+
+        /* ── Projects ── */
+        .project { margin-bottom: 4px; }
+        .project:last-child { margin-bottom: 0; }
+
+        .project-header {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .project-title {
+            font-size: 1.0rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .project-tech {
+            font-size: 0.88rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .project-desc {
+            font-size: 0.93rem;
+            color: var(--text-secondary);
+            margin-top: 1px;
+            line-height: 1.35;
+        }
+
+        /* ── Certifications ── */
+        .certs-list {
+            font-size: 1.0rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        /* ── Interests & Soft Skills ── */
+        .tags {
+            font-size: 1.0rem;
+            color: var(--text-secondary);
+        }
+
+        /* ── Print Styles ── */
+        @media print {
+            html { font-size: 10px; }
+            body { background: #fff; }
+            .resume {
+                box-shadow: none;
+                margin: 0;
+                padding: 14mm 16mm 10mm 16mm;
+                width: 100%;
+                min-height: auto;
+                max-height: auto;
+            }
+            @page {
+                size: A4;
+                margin: 0;
+            }
+        }
+
+        /* ── Screen responsive tweak ── */
+        @media screen and (max-width: 800px) {
+            .resume { width: 100%; padding: 24px; min-height: auto; max-height: none; }
+            .skills-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="resume">
+
+    <!-- ═══ HEADER ═══ -->
+    <header class="header">
+        <h1>NANDHAKUMAR N</h1>
+        <div class="subtitle">B.Tech – Artificial Intelligence &amp; Data Science</div>
+        <div class="contact-row">
+            <span>Tamil Nadu, India</span>
+            <span class="sep">|</span>
+            <span>+91 97151 77130</span>
+            <span class="sep">|</span>
+            <a href="mailto:nandha97151@gmail.com">nandha97151@gmail.com</a>
+            <span class="sep">|</span>
+            <a href="https://github.com/nandha97151-lab" target="_blank">GitHub</a>
+            <span class="sep">|</span>
+            <a href="https://www.linkedin.com/in/nandhakumar1234/" target="_blank">LinkedIn</a>
+        </div>
+    </header>
+
+    <hr class="divider">
+
+    <!-- ═══ SUMMARY ═══ -->
+    <section class="section">
+        <h2 class="section-title">Summary</h2>
+        <p class="summary-text">
+            AI &amp; Data Science undergraduate with a strong foundation in Python, data analysis, machine learning,
+            computer vision, and software development. Passionate about building practical technology solutions
+            and continuously sharpening problem-solving and programming skills through hands-on projects and competitions.
+        </p>
+    </section>
+
+    <!-- ═══ EDUCATION ═══ -->
+    <section class="section">
+        <h2 class="section-title">Education</h2>
+        <div class="edu-item">
+            <div>
+                <div class="school">KPR Institute of Engineering and Technology</div>
+                <div class="degree">B.Tech – Artificial Intelligence &amp; Data Science</div>
+            </div>
+            <div class="year">2025 – 2029</div>
+        </div>
+        <div class="edu-item">
+            <div>
+                <div class="school">Little Angel Higher Secondary School</div>
+                <div class="degree">HSC – State Board</div>
+            </div>
+            <div class="year">2025</div>
+        </div>
+    </section>
+
+    <!-- ═══ TECHNICAL SKILLS ═══ -->
+    <section class="section">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+            <span class="skill-cat">Programming</span>
+            <span class="skill-val">Python, C, Java</span>
+
+            <span class="skill-cat">Data Science</span>
+            <span class="skill-val">NumPy, Pandas, Matplotlib, Statistics, Data Visualization, Machine Learning</span>
+
+            <span class="skill-cat">AI / Vision</span>
+            <span class="skill-val">Artificial Intelligence, Computer Vision, MediaPipe, OpenCV</span>
+
+            <span class="skill-cat">Web Dev</span>
+            <span class="skill-val">HTML, CSS, JavaScript, React, Next.js, Tailwind CSS</span>
+
+            <span class="skill-cat">IoT / Hardware</span>
+            <span class="skill-val">Arduino, ESP32, ESP8266, Raspberry Pi, Sensors, Servo Motors, Blynk IoT</span>
+
+            <span class="skill-cat">Tools</span>
+            <span class="skill-val">Git, GitHub, VS Code, Jupyter Notebook, SQL</span>
+        </div>
+    </section>
+
+    <!-- ═══ PROJECTS ═══ -->
+    <section class="section">
+        <h2 class="section-title">Projects</h2>
+
+        <div class="project">
+            <div class="project-header">
+                <span class="project-title">KUTTY LABS – Autonomous Campus Delivery Robot</span>
+                <span class="project-tech">Raspberry Pi, ESP32, LiDAR, Python</span>
+            </div>
+            <div class="project-desc">Designed an autonomous delivery robot with A* pathfinding, campus digital-twin workflow, and multi-sensor navigation.</div>
+        </div>
+
+        <div class="project">
+            <div class="project-header">
+                <span class="project-title">AI Air Drawing</span>
+                <span class="project-tech">Python, MediaPipe, OpenCV</span>
+            </div>
+            <div class="project-desc">Built a real-time hand-gesture drawing app using fingertip tracking and computer vision.</div>
+        </div>
+
+        <div class="project">
+            <div class="project-header">
+                <span class="project-title">Retail Billing &amp; Inventory Management</span>
+                <span class="project-tech">HTML, CSS, JavaScript, SQL</span>
+            </div>
+            <div class="project-desc">Web-based billing system with product management, stock tracking, and Tamil Unicode support.</div>
+        </div>
+
+        <div class="project">
+            <div class="project-header">
+                <span class="project-title">Smart Solar Tracker</span>
+                <span class="project-tech">Arduino, ESP8266, Blynk IoT, Servo</span>
+            </div>
+            <div class="project-desc">Automatic solar panel tracking system using LDR-based light sensing with IoT monitoring via Blynk.</div>
+        </div>
+
+        <div class="project">
+            <div class="project-header">
+                <span class="project-title">Visitor Counter System</span>
+                <span class="project-tech">Arduino UNO, IR Sensors, 16×2 LCD</span>
+            </div>
+            <div class="project-desc">IR-sensor-based entry/exit detection system maintaining real-time visitor count on an LCD display.</div>
+        </div>
+
+        <div class="project">
+            <div class="project-header">
+                <span class="project-title">AURELLE – Luxury E-Commerce Website</span>
+                <span class="project-tech">Next.js, Tailwind CSS, GSAP, Lenis</span>
+            </div>
+            <div class="project-desc">Premium one-page luxury e-commerce experience with modern animations, smooth scrolling, and responsive UI.</div>
+        </div>
+
+        <div class="project">
+            <div class="project-header">
+                <span class="project-title">BMW Cars Website</span>
+                <span class="project-tech">HTML, CSS, JavaScript</span>
+            </div>
+            <div class="project-desc">Modern automotive showcase website with vehicle specs, responsive layouts, and premium animations.</div>
+        </div>
+
+        <div class="project">
+            <div class="project-header">
+                <span class="project-title">Hospital Management System</span>
+                <span class="project-tech">HTML, CSS, JavaScript, SQL</span>
+            </div>
+            <div class="project-desc">Dashboard-style interface for managing patients, doctors, appointments, and hospital administration.</div>
+        </div>
+
+        <div class="project">
+            <div class="project-header">
+                <span class="project-title">Shopkeeper / Billing Management</span>
+                <span class="project-tech">HTML, CSS, JavaScript, SQL</span>
+            </div>
+            <div class="project-desc">Billing and shop management system with product, customer, invoice, and sales dashboard modules.</div>
+        </div>
+
+        <div class="project">
+            <div class="project-header">
+                <span class="project-title">AI Chatbot</span>
+                <span class="project-tech">Python, NLP, HTML, CSS, JavaScript</span>
+            </div>
+            <div class="project-desc">AI chatbot interface with natural-language conversations, message history, and responsive interaction.</div>
+        </div>
+
+        <div class="project">
+            <div class="project-header">
+                <span class="project-title">Superstore Sales Data Visualization</span>
+                <span class="project-tech">Python, Pandas, Matplotlib, Seaborn</span>
+            </div>
+            <div class="project-desc">Analyzed sales data to identify trends, product performance, and business insights through visualizations.</div>
+        </div>
+    </section>
+
+    <!-- ═══ CERTIFICATIONS & ACHIEVEMENTS ═══ -->
+    <section class="section">
+        <h2 class="section-title">Certifications &amp; Achievements</h2>
+        <div class="certs-list">
+            Innovation &nbsp;•&nbsp; PromptBattle &nbsp;•&nbsp; AnimaRena &nbsp;•&nbsp; Code War &nbsp;•&nbsp;
+            IPL Quiz &amp; Action &nbsp;•&nbsp; Computer Hardware System &nbsp;•&nbsp; Modern Web
+        </div>
+    </section>
+
+    <!-- ═══ AREAS OF INTEREST ═══ -->
+    <section class="section">
+        <h2 class="section-title">Areas of Interest</h2>
+        <div class="tags">
+            Artificial Intelligence &nbsp;•&nbsp; Data Science &nbsp;•&nbsp; Machine Learning &nbsp;•&nbsp;
+            Computer Vision &nbsp;•&nbsp; Robotics &nbsp;•&nbsp; IoT &amp; Embedded Systems &nbsp;•&nbsp; Web Development
+        </div>
+    </section>
+
+    <!-- ═══ SOFT SKILLS ═══ -->
+    <section class="section">
+        <h2 class="section-title">Soft Skills</h2>
+        <div class="tags">
+            Problem Solving &nbsp;•&nbsp; Teamwork &nbsp;•&nbsp; Communication &nbsp;•&nbsp; Adaptability
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>
